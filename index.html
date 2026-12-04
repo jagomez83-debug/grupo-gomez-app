@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo Gómez · Control Financiero</title>
+<meta name="description" content="Control de ingresos de Grupo Gómez: rentas, estacionamiento y agua.">
+<meta name="theme-color" content="#edf5f0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grupo Gómez">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#edf5f0,#101a16);--ink:light-dark(#0b5d45,#4cc99a);--mute:light-dark(#5b6a64,#97a8a1)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  iframe{display:block;width:100%;height:100%;border:0}
+  .splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);
+    font:600 17px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);transition:opacity .35s}
+  .splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .splash small{font-weight:400;color:var(--mute);font-size:14px}
+  .splash.off{opacity:0;pointer-events:none}
+  .offline{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    background:#fff6dc;color:#13201b;border-radius:12px;padding:12px 14px;font:15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  @media (prefers-reduced-motion:reduce){.splash{transition:none}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-live="polite">
+  <img src="icons/icon-192.png" alt="">
+  <div>Grupo Gómez · Control Financiero</div>
+  <small id="msg">Cargando…</small>
+</div>
+<iframe id="app" title="Grupo Gómez · Control Financiero"
+  src="https://script.google.com/macros/s/AKfycbwug1k9x4rKuGFW9CBrIRmyFcYbAqBI999aGEOYwVpp5YwzvPuClWo0sd91Zp6LxUvoJw/exec"
+  allow="clipboard-write"></iframe>
+<div class="offline" id="off">Sin conexión a internet. La app necesita internet para ver y guardar los datos.</div>
+<script>
+{
+  const splash = document.getElementById('splash'), off = document.getElementById('off');
+  document.getElementById('app').addEventListener('load', () => splash.classList.add('off'));
+  setTimeout(() => { document.getElementById('msg').textContent = 'Tarda un poco más de lo normal… revisa tu conexión.'; }, 12000);
+  const net = () => { off.style.display = navigator.onLine ? 'none' : 'block'; };
+  addEventListener('online', net); addEventListener('offline', net); net();
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
